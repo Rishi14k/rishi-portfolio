@@ -1,7 +1,8 @@
-import React from 'react'
+"use client";
 
-const Footer = () => {
-     const currentYear = new Date().getFullYear();
+export function Footer() {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="relative py-12 border-t border-border/20">
       <div className="max-w-7xl mx-auto px-6">
@@ -27,5 +28,3 @@ const Footer = () => {
     </footer>
   );
 }
-
-export default Footer

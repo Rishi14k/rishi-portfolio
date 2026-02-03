@@ -1,4 +1,7 @@
-import React, {useRef, useState, useEffect, useCallback} from "react";
+"use client";
+
+import {useEffect, useRef, useState, useCallback} from "react";
+
 const projects = [
   {
     id: "01",
@@ -29,7 +32,6 @@ const projects = [
   },
 ];
 
-
 function ProjectRow({project, index}) {
   const rowRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -43,14 +45,12 @@ function ProjectRow({project, index}) {
       },
       {threshold: 0.2, rootMargin: "-5% 0px"},
     );
-
     if (rowRef.current) observer.observe(rowRef.current);
     return () => observer.disconnect();
   }, []);
 
   const handleMouseMove = useCallback((e) => {
     if (!rowRef.current) return;
-
     const rect = rowRef.current.getBoundingClientRect();
     setMousePos({
       x: e.clientX - rect.left,
@@ -88,7 +88,7 @@ function ProjectRow({project, index}) {
             </span>
           </div>
 
-          {/* Title */}
+          {/* Title block */}
           <div className="col-span-10 md:col-span-4">
             <div className="overflow-hidden">
               <h3
@@ -105,7 +105,7 @@ function ProjectRow({project, index}) {
             </span>
           </div>
 
-          {/* Description */}
+          {/* Description - hidden on mobile */}
           <div className="hidden md:block md:col-span-4">
             <p
               className="text-muted-foreground text-sm leading-relaxed transition-all duration-500"
@@ -164,23 +164,22 @@ function ProjectRow({project, index}) {
   );
 }
 
-const ProjectSection = () => {
+export function ProjectSection() {
+  const sectionRef = useRef(null);
+  const headerRef = useRef(null);
+  const [headerVisible, setHeaderVisible] = useState(false);
 
-      const sectionRef = useRef(null);
-      const headerRef = useRef(null);
-      const [headerVisible, setHeaderVisible] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setHeaderVisible(true);
+      },
+      {threshold: 0.3},
+    );
+    if (headerRef.current) observer.observe(headerRef.current);
+    return () => observer.disconnect();
+  }, []);
 
-      useEffect(() => {
-        const observer = new IntersectionObserver(
-          ([entry]) => {
-            if (entry.isIntersecting) setHeaderVisible(true);
-          },
-          {threshold: 0.3},
-        );
-
-        if (headerRef.current) observer.observe(headerRef.current);
-        return () => observer.disconnect();
-      }, []);
   return (
     <section ref={sectionRef} id="projects" className="relative py-40 md:py-56">
       <div className="max-w-7xl mx-auto px-6">
@@ -200,7 +199,6 @@ const ProjectSection = () => {
                   Selected Work
                 </span>
               </div>
-
               <div className="overflow-hidden">
                 <h2
                   className={`text-4xl md:text-6xl lg:text-7xl font-display font-bold tracking-[-0.03em] transition-all duration-1000 ease-out ${
@@ -214,7 +212,6 @@ const ProjectSection = () => {
                 </h2>
               </div>
             </div>
-
             <div
               className={`hidden md:block transition-all duration-700 ease-out ${
                 headerVisible
@@ -239,6 +236,4 @@ const ProjectSection = () => {
       </div>
     </section>
   );
-};
-
-export default ProjectSection;
+}

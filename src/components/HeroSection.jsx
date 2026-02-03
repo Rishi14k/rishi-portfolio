@@ -1,61 +1,57 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+"use client";
 
-const HeroSection = () => {
-const containerRef = useRef(null);
-const rafRef = useRef(0);
-const targetMouse = useRef({x: 0.5, y: 0.5});
-const currentMouse = useRef({x: 0.5, y: 0.5});
+import {useEffect, useRef, useState, useCallback} from "react";
 
-const [mousePos, setMousePos] = useState({x: 0.5, y: 0.5});
-const [isLoaded, setIsLoaded] = useState(false);
-const [revealStage, setRevealStage] = useState(0);
+export function HeroSection() {
+  const containerRef = useRef(null);
+  const rafRef = useRef(0);
+  const targetMouse = useRef({x: 0.5, y: 0.5});
+  const currentMouse = useRef({x: 0.5, y: 0.5});
+  const [mousePos, setMousePos] = useState({x: 0.5, y: 0.5});
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [revealStage, setRevealStage] = useState(0);
 
-// Cinematic staggered reveal
-useEffect(() => {
-  const delays = [100, 600, 1100, 1600, 2100, 2600];
+  // Staggered cinematic reveal
+  useEffect(() => {
+    const delays = [100, 600, 1100, 1600, 2100, 2600];
+    delays.forEach((delay, i) => {
+      setTimeout(() => setRevealStage(i + 1), delay);
+    });
+    setTimeout(() => setIsLoaded(true), 300);
+  }, []);
 
-  delays.forEach((delay, i) => {
-    setTimeout(() => setRevealStage(i + 1), delay);
-  });
+  // Smooth mouse tracking with lerp
+  const animate = useCallback(() => {
+    const ease = 0.08;
+    currentMouse.current.x +=
+      (targetMouse.current.x - currentMouse.current.x) * ease;
+    currentMouse.current.y +=
+      (targetMouse.current.y - currentMouse.current.y) * ease;
+    setMousePos({...currentMouse.current});
+    rafRef.current = requestAnimationFrame(animate);
+  }, []);
 
-  setTimeout(() => setIsLoaded(true), 300);
-}, []);
+  useEffect(() => {
+    rafRef.current = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [animate]);
 
-// Smooth mouse tracking (lerp)
-const animate = useCallback(() => {
-  const ease = 0.08;
-
-  currentMouse.current.x +=
-    (targetMouse.current.x - currentMouse.current.x) * ease;
-  currentMouse.current.y +=
-    (targetMouse.current.y - currentMouse.current.y) * ease;
-
-  setMousePos({...currentMouse.current});
-  rafRef.current = requestAnimationFrame(animate);
-}, []);
-
-useEffect(() => {
-  rafRef.current = requestAnimationFrame(animate);
-  return () => cancelAnimationFrame(rafRef.current);
-}, [animate]);
-
-useEffect(() => {
-  const handleMouseMove = (e) => {
-    if (!containerRef.current) return;
-
-    const rect = containerRef.current.getBoundingClientRect();
-    targetMouse.current = {
-      x: (e.clientX - rect.left) / rect.width,
-      y: (e.clientY - rect.top) / rect.height,
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      if (containerRef.current) {
+        const rect = containerRef.current.getBoundingClientRect();
+        targetMouse.current = {
+          x: (e.clientX - rect.left) / rect.width,
+          y: (e.clientY - rect.top) / rect.height,
+        };
+      }
     };
-  };
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
 
-  window.addEventListener("mousemove", handleMouseMove);
-  return () => window.removeEventListener("mousemove", handleMouseMove);
-}, []);
-
-const offsetX = (mousePos.x - 0.5) * 100;
-const offsetY = (mousePos.y - 0.5) * 100;
+  const offsetX = (mousePos.x - 0.5) * 100;
+  const offsetY = (mousePos.y - 0.5) * 100;
 
   return (
     <section
@@ -288,7 +284,7 @@ const offsetY = (mousePos.y - 0.5) * 100;
         </div>
       </div>
 
-      <style>{`
+      <style jsx>{`
         @keyframes shimmer {
           0%,
           100% {
@@ -312,6 +308,4 @@ const offsetY = (mousePos.y - 0.5) * 100;
       `}</style>
     </section>
   );
-};
-
-export default HeroSection;
+}

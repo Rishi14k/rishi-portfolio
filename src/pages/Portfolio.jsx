@@ -1,17 +1,18 @@
 import React from 'react'
-import CustomeCursor from '../components/CustomeCursor'
-import Navigation from '../components/Navigation'
-import HeroSection from '../components/HeroSection'
-import About from '../components/about'
-import SkillsSection from '../components/SkillsSection'
-import ProjectSection from '../components/ProjectSection'
-import Expriment from '../components/Expriment'
-import Contact from '../components/Contact'
+import {CustomCursor} from '../components/CustomCursor'
+import {Navigation} from '../components/Navigation'
+import {HeroSection} from '../components/HeroSection'
+import {About} from '../components/about'
+import {SkillsSection} from '../components/SkillsSection'
+import {ProjectSection} from '../components/ProjectSection'
+import {Experiment} from '../components/Experiment'
+import {Contact} from '../components/Contact'
+import { Footer } from '../components/Footer'
 
 const Portfolio = () => {
   return (
     <>
-     <CustomeCursor/>
+     <CustomCursor/>
      <Navigation/>
 
      <main>
@@ -19,9 +20,10 @@ const Portfolio = () => {
         <About/>
         <SkillsSection/>
         <ProjectSection/>
-        <Expriment/>
+        <Experiment/>
         <Contact/>    
     </main> 
+    <Footer/>
     </>
   )
 }

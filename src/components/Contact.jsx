@@ -1,20 +1,16 @@
-import React, {useRef} from "react";
+import {useEffect, useRef, useState, useCallback} from "react";
 
-const social = [
-  {label: "Github", href: "https://github.com/Rishi14k/"},
-  {label: "LinkedIn", href: "https://www.linkedin.com/in/rishi-kothari-14k/"},
-  {label: "Instagram", href: "https://instagram.com/Rishi14k/"},
+const socials = [
+  {label: "GitHub", href: "#"},
+  {label: "LinkedIn", href: "#"},
+  {label: "Twitter", href: "#"},
 ];
 
-const Contact = () => {
-  const sectionRef = useRef < HTMLElement > null;
+export function Contact() {
+  const sectionRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
   const [mousePos, setMousePos] = useState({x: 0, y: 0});
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState({name: "", email: "", message: ""});
   const [focusedField, setFocusedField] = useState(null);
 
   useEffect(() => {
@@ -84,7 +80,7 @@ const Contact = () => {
               >
                 Have an idea?
                 <br />
-                <span className="text-accent">Let&apos;s build it.</span>
+                <span className="text-accent">Let's build it.</span>
               </h2>
             </div>
 
@@ -96,8 +92,8 @@ const Contact = () => {
               }`}
               style={{transitionDelay: "200ms"}}
             >
-              Whether it&apos;s a product, a feature, or just a wild experiment—
-              I&apos;m always interested in projects that push boundaries.
+              Whether it's a product, a feature, or just a wild experiment— I'm
+              always interested in projects that push boundaries.
             </p>
 
             {/* Email link */}
@@ -110,7 +106,7 @@ const Contact = () => {
               }`}
               style={{transitionDelay: "300ms"}}
             >
-              <span>rishuright14@gmail.com</span>
+              <span>hello@example.com</span>
               <svg
                 className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                 viewBox="0 0 16 16"
@@ -135,7 +131,7 @@ const Contact = () => {
               }`}
               style={{transitionDelay: "400ms"}}
             >
-              {social.map((social) => (
+              {socials.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
@@ -280,6 +276,4 @@ const Contact = () => {
       </div>
     </section>
   );
-};
-
-export default Contact;
+}

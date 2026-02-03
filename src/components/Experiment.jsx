@@ -1,4 +1,6 @@
-import React from 'react'
+"use client";
+
+import {useEffect, useRef, useState, useCallback} from "react";
 
 const experiments = [
   {
@@ -27,48 +29,48 @@ const experiments = [
   },
 ];
 
-function ExperimentCard({ 
-  experiment, 
-  index, 
-  isVisible 
-}) {
-  const cardRef = useRef<HTMLDivElement>(null)
-  const [transform, setTransform] = useState({ rotateX: 0, rotateY: 0 })
-  const [glowPos, setGlowPos] = useState({ x: 50, y: 50 })
-  const [isHovered, setIsHovered] = useState(false)
-  const rafRef = useRef<number>(0)
-  const targetTransform = useRef({ rotateX: 0, rotateY: 0 })
-  const currentTransform = useRef({ rotateX: 0, rotateY: 0 })
+function ExperimentCard({experiment, index, isVisible}) {
+  const cardRef = useRef(null);
+  const [transform, setTransform] = useState({rotateX: 0, rotateY: 0});
+  const [glowPos, setGlowPos] = useState({x: 50, y: 50});
+  const [isHovered, setIsHovered] = useState(false);
+  const rafRef = useRef(0);
+  const targetTransform = useRef({rotateX: 0, rotateY: 0});
+  const currentTransform = useRef({rotateX: 0, rotateY: 0});
 
   const animate = useCallback(() => {
-    const ease = 0.1
-    currentTransform.current.rotateX += (targetTransform.current.rotateX - currentTransform.current.rotateX) * ease
-    currentTransform.current.rotateY += (targetTransform.current.rotateY - currentTransform.current.rotateY) * ease
-    setTransform({ ...currentTransform.current })
-    rafRef.current = requestAnimationFrame(animate)
-  }, [])
+    const ease = 0.1;
+    currentTransform.current.rotateX +=
+      (targetTransform.current.rotateX - currentTransform.current.rotateX) *
+      ease;
+    currentTransform.current.rotateY +=
+      (targetTransform.current.rotateY - currentTransform.current.rotateY) *
+      ease;
+    setTransform({...currentTransform.current});
+    rafRef.current = requestAnimationFrame(animate);
+  }, []);
 
   useEffect(() => {
-    rafRef.current = requestAnimationFrame(animate)
-    return () => cancelAnimationFrame(rafRef.current)
-  }, [animate])
+    rafRef.current = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [animate]);
 
   const handleMouseMove = (e) => {
-    if (!cardRef.current) return
-    const rect = cardRef.current.getBoundingClientRect()
-    const x = (e.clientX - rect.left) / rect.width
-    const y = (e.clientY - rect.top) / rect.height
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
     targetTransform.current = {
       rotateX: (y - 0.5) * -20,
       rotateY: (x - 0.5) * 20,
-    }
-    setGlowPos({ x: x * 100, y: y * 100 })
-  }
+    };
+    setGlowPos({x: x * 100, y: y * 100});
+  };
 
   const handleMouseLeave = () => {
-    targetTransform.current = { rotateX: 0, rotateY: 0 }
-    setIsHovered(false)
-  }
+    targetTransform.current = {rotateX: 0, rotateY: 0};
+    setIsHovered(false);
+  };
 
   return (
     <div
@@ -76,9 +78,9 @@ function ExperimentCard({
       className={`group relative transition-all duration-1000 ease-out ${
         isVisible ? "translate-y-0 opacity-100" : "translate-y-16 opacity-0"
       }`}
-      style={{ 
+      style={{
         transitionDelay: `${index * 150}ms`,
-        perspective: '1000px',
+        perspective: "1000px",
       }}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
@@ -88,7 +90,7 @@ function ExperimentCard({
         className="relative aspect-[4/3] bg-card/50 border border-border/30 overflow-hidden cursor-pointer"
         style={{
           transform: `rotateX(${transform.rotateX}deg) rotateY(${transform.rotateY}deg)`,
-          transformStyle: 'preserve-3d',
+          transformStyle: "preserve-3d",
         }}
       >
         {/* Inner glow */}
@@ -100,7 +102,7 @@ function ExperimentCard({
         />
 
         {/* Scanline effect */}
-        <div 
+        <div
           className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-30 transition-opacity duration-500"
           style={{
             backgroundImage: `repeating-linear-gradient(0deg, transparent, transparent 2px, oklch(0.75 0.15 60 / 0.03) 2px, oklch(0.75 0.15 60 / 0.03) 4px)`,
@@ -113,27 +115,37 @@ function ExperimentCard({
             <span className="text-[10px] uppercase tracking-[0.2em] text-accent font-mono px-2 py-1 bg-accent/10 rounded">
               {experiment.tag}
             </span>
-            <svg 
+            <svg
               className={`w-5 h-5 text-muted-foreground transition-all duration-300 ${
-                isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2'
-              }`} 
-              viewBox="0 0 16 16" 
+                isHovered
+                  ? "opacity-100 translate-x-0"
+                  : "opacity-0 -translate-x-2"
+              }`}
+              viewBox="0 0 16 16"
               fill="none"
             >
-              <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              <path
+                d="M4 12L12 4M12 4H6M12 4V10"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
           </div>
 
           <div>
-            <h3 
+            <h3
               className="text-xl md:text-2xl font-display font-bold mb-2 transition-colors duration-300 group-hover:text-accent"
-              style={{ transform: 'translateZ(20px)' }}
+              style={{transform: "translateZ(20px)"}}
             >
               {experiment.title}
             </h3>
-            <p 
+            <p
               className={`text-sm text-muted-foreground leading-relaxed transition-all duration-500 ${
-                isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                isHovered
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-4"
               }`}
             >
               {experiment.description}
@@ -142,32 +154,32 @@ function ExperimentCard({
         </div>
 
         {/* Border glow on hover */}
-        <div 
+        <div
           className={`absolute inset-0 border transition-opacity duration-300 pointer-events-none ${
-            isHovered ? 'opacity-100 border-accent/50' : 'opacity-0 border-transparent'
+            isHovered
+              ? "opacity-100 border-accent/50"
+              : "opacity-0 border-transparent"
           }`}
         />
       </div>
     </div>
-  )
+  );
 }
 
-const Expriment = () => {
-    
+export function Experiment() {
+  const sectionRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
 
-      const sectionRef = useRef < HTMLElement > null;
-      const [isVisible, setIsVisible] = useState(false);
-
-      useEffect(() => {
-        const observer = new IntersectionObserver(
-          ([entry]) => {
-            if (entry.isIntersecting) setIsVisible(true);
-          },
-          {threshold: 0.1},
-        );
-        if (sectionRef.current) observer.observe(sectionRef.current);
-        return () => observer.disconnect();
-      }, []);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setIsVisible(true);
+      },
+      {threshold: 0.1},
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
@@ -231,6 +243,3 @@ const Expriment = () => {
     </section>
   );
 }
-
-
-export default Expriment

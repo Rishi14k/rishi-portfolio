@@ -1,4 +1,5 @@
-import React, {useRef} from "react";
+
+import {useRef} from "react";
 
 export function MagneticButton({children, className = "", onClick, href}) {
   const buttonRef = useRef(null);

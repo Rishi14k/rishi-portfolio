@@ -1,3 +1,4 @@
+"use client";
 
 import {useEffect, useRef, useState, useCallback} from "react";
 
@@ -25,7 +26,7 @@ const capabilities = [
   },
 ];
 
-function SkillsSection() {
+export function SkillsSection() {
   const sectionRef = useRef(null);
   const marqueeRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -39,7 +40,6 @@ function SkillsSection() {
       },
       {threshold: 0.2},
     );
-
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
@@ -65,7 +65,7 @@ function SkillsSection() {
       id="skills"
       className="relative py-40 md:py-56 overflow-hidden"
     >
-      {/* Marquee */}
+      {/* Horizontal scrolling marquee */}
       <div
         ref={marqueeRef}
         className="absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-[20vw] font-display font-bold text-foreground/[0.02] pointer-events-none select-none"
@@ -91,7 +91,6 @@ function SkillsSection() {
               Capabilities
             </span>
           </div>
-
           <div className="overflow-hidden">
             <h2
               className={`text-4xl md:text-6xl font-display font-bold tracking-[-0.03em] transition-all duration-1000 ease-out ${
@@ -106,7 +105,7 @@ function SkillsSection() {
           </div>
         </div>
 
-        {/* Accordion */}
+        {/* Skills accordion */}
         <div className="max-w-4xl">
           {capabilities.map((cap, index) => (
             <div
@@ -137,7 +136,6 @@ function SkillsSection() {
                     {cap.label}
                   </span>
                 </div>
-
                 <div
                   className={`w-8 h-8 rounded-full border border-border/40 flex items-center justify-center transition-all duration-300 ${
                     activeIndex === index ? "rotate-45 border-accent" : ""
@@ -154,7 +152,7 @@ function SkillsSection() {
                 </div>
               </button>
 
-              {/* Expandable */}
+              {/* Expandable content */}
               <div
                 className="overflow-hidden transition-all duration-500 ease-out"
                 style={{
@@ -193,5 +191,3 @@ function SkillsSection() {
     </section>
   );
 }
-
-export default SkillsSection;

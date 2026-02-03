@@ -4,20 +4,6 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --font-body: 'Space Grotesk', sans-serif;
-  --font-display: 'Syne', sans-serif;
-}
-
-.font-sans {
-  font-family: var(--font-body);
-}
-
-.font-display {
-  font-family: var(--font-display);
-}
-
-
-:root {
   --background: oklch(0.08 0 0);
   --foreground: oklch(0.98 0 0);
   --card: oklch(0.12 0 0);
