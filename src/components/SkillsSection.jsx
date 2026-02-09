@@ -4,27 +4,39 @@ import {useEffect, useRef, useState, useCallback} from "react";
 
 const capabilities = [
   {
-    label: "Frontend",
+    label: "Frontend Development",
     skills: [
-      "React / Next.js",
-      "TypeScript",
+      "React.js",
+      "JavaScript (ES6+)",
       "Tailwind CSS",
+      "HTML5",
+      "CSS3",
+      "Responsive Design",
       "State Management",
+      "GSAP"
     ],
   },
   {
-    label: "Motion",
-    skills: ["GSAP", "Framer Motion", "CSS Animations", "Scroll-driven UX"],
+    label: "Backend Development",
+    skills: [
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "REST APIs",
+      "Authentication & Authorization",
+      "Socket.IO",
+    ],
   },
   {
-    label: "Backend",
-    skills: ["Node.js / Express", "MongoDB", "REST APIs", "Authentication"],
+    label: "Tools & Workflow",
+    skills: ["Git & GitHub", "Postman", "VS Code", "API Testing", "Debugging"],
   },
   {
-    label: "Creative",
-    skills: ["Three.js / R3F", "WebGL", "Shaders", "Canvas APIs"],
+    label: "Programming & Other Skills",
+    skills: ["Python", "Basic Data Structures", "Problem Solving"],
   },
 ];
+
 
 export function SkillsSection() {
   const sectionRef = useRef(null);
@@ -56,19 +68,18 @@ export function SkillsSection() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
 
-  const marqueeText =
-    "React Node MongoDB TypeScript Three.js GSAP Next.js Express WebGL Tailwind ";
+  const marqueeText = "React Node MongoDB Next.js Express GSAP Tailwind HTML CSS Python";
 
   return (
     <section
       ref={sectionRef}
       id="skills"
-      className="relative py-40 md:py-56 overflow-hidden"
+      className="relative py-20  md:py-56 overflow-hidden"
     >
       {/* Horizontal scrolling marquee */}
       <div
         ref={marqueeRef}
-        className="absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-[20vw] font-display font-bold text-foreground/[0.02] pointer-events-none select-none"
+        className="absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-[15vw] font-display text-2xl font-bold text-foreground/[0.02] pointer-events-none select-none"
         style={{
           transform: `translateX(${-scrollY * 200}px) translateY(-50%)`,
         }}
@@ -88,7 +99,7 @@ export function SkillsSection() {
               }`}
             >
               <span className="w-8 h-px bg-accent" />
-              Capabilities
+              Technical Skills
             </span>
           </div>
           <div className="overflow-hidden">
@@ -100,7 +111,7 @@ export function SkillsSection() {
               }`}
               style={{transitionDelay: "100ms"}}
             >
-              What I work with
+              Technologies I use
             </h2>
           </div>
         </div>

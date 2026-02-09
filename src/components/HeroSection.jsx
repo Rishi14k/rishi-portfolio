@@ -171,7 +171,7 @@ export function HeroSection() {
           >
             <div className="w-12 h-px bg-accent" />
             <span className="text-xs uppercase tracking-[0.4em] text-muted-foreground">
-              Creative Developer
+              MERN Stack Developer
             </span>
           </div>
         </div>
@@ -186,7 +186,7 @@ export function HeroSection() {
                   : "translate-y-full opacity-0"
               }`}
             >
-              Interfaces that
+              I build
             </span>
           </span>
           <span className="block overflow-hidden">
@@ -207,7 +207,7 @@ export function HeroSection() {
                   : "none",
               }}
             >
-              feel alive
+              production-ready web apps
             </span>
           </span>
         </h1>
@@ -221,9 +221,9 @@ export function HeroSection() {
                 : "translate-y-full opacity-0"
             }`}
           >
-            MERN stack engineer crafting digital experiences where every pixel
-            responds, every transition breathes, and performance is
-            non-negotiable.
+            MERN stack developer with real-world project experience and a
+            6-month internship at Glithchover, focused on building scalable,
+            high-performance web applications.
           </p>
         </div>
 
@@ -240,7 +240,7 @@ export function HeroSection() {
             className="group relative px-8 py-4 bg-foreground text-background font-medium overflow-hidden"
           >
             <span className="relative z-10 flex items-center gap-3">
-              Explore Work
+              View Projects
               <svg
                 className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
                 viewBox="0 0 16 16"
@@ -262,7 +262,7 @@ export function HeroSection() {
             className="group px-8 py-4 border border-foreground/20 text-foreground font-medium relative overflow-hidden hover:border-accent transition-colors duration-300"
           >
             <span className="relative z-10 group-hover:text-accent transition-colors duration-300">
-              Start a Project
+              Get in Touch
             </span>
           </a>
         </div>

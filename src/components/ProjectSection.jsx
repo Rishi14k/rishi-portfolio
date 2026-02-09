@@ -5,32 +5,110 @@ import {useEffect, useRef, useState, useCallback} from "react";
 const projects = [
   {
     id: "01",
-    title: "Kinetic Dashboard",
-    subtitle: "Real-time Analytics Platform",
+    title: "Live Bus Tracking System",
+    subtitle: "Real-time public transport tracking platform",
     description:
-      "Data visualization that breathes. Real-time streaming with contextual micro-interactions that make numbers feel human.",
-    stack: ["React", "D3.js", "Node.js", "WebSocket"],
-    year: "2025",
+      "A real-time bus tracking web application that displays live bus locations using WebSocket-based communication. Designed to reduce latency and provide accurate location updates with a responsive UI.",
+    features: [
+      "Real-time bus location updates",
+      "WebSocket-based live data streaming",
+      "Responsive and interactive UI",
+      "Optimized for low-latency updates",
+    ],
+    stack: [
+      "React",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "WebSocket",
+      "MongoDB",
+    ],
+    links: {
+      live: "https://github.com/Rishi14k/findBus", // add live link if deployed
+      github: "https://github.com/Rishi14k/findBus", // add GitHub repo link
+    },
+    year: "2026",
   },
   {
     id: "02",
-    title: "Spatial Commerce",
-    subtitle: "Immersive Product Experience",
+    title: "Hostel Data Management System",
+    subtitle: "Daily grocery and vegetable entry system",
     description:
-      "3D product configuration with gesture controls and AR preview. Making digital products feel tangible.",
-    stack: ["Next.js", "Three.js", "GSAP", "Stripe"],
-    year: "2024",
+      "A web-based system built for hostels to manage daily grocery and vegetable records efficiently. Focused on structured data entry, updates, and easy record maintenance.",
+    features: [
+      "Daily grocery and vegetable data entry",
+      "Edit and update existing records",
+      "Structured data storage using MongoDB",
+      "Simple and user-friendly interface",
+      "User can download excel file.",
+    ],
+    stack: ["React", "Tailwind CSS", "Node.js", "Express.js", "MongoDB"],
+    links: {
+      live: "https://dataentry-wotc.onrender.com/",
+      github: "https://github.com/Rishi14k/vegetablePurchase",
+    },
+    year: "2025",
   },
   {
     id: "03",
-    title: "Flow Editor",
-    subtitle: "Visual Programming Interface",
+    title: "Idea Hub",
+    subtitle: "Platform for sharing and exploring startup ideas",
     description:
-      "Drag-and-drop automation builder with real-time execution preview. Complexity made accessible.",
-    stack: ["TypeScript", "React Flow", "MongoDB"],
+      "A blog-style platform that allows users to post, explore, and manage startup ideas. Built with full CRUD functionality and authentication to support real user-generated content.",
+    features: [
+      "User authentication",
+      "Create, edit, and delete posts",
+      "Browse and explore startup ideas",
+      "MongoDB-based content management",
+    ],
+    stack: ["React", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
+    links: {
+      live: "https://ideahub-uj1o.onrender.com/",
+      github: "https://github.com/Rishi14k/IdeaHub_project",
+    },
+    year: "2025",
+  },
+  {
+    id: "04",
+    title: "Cheat Code",
+    subtitle: "HTML cheat sheet for quick reference",
+    description:
+      "A lightweight HTML cheat sheet website designed to help beginners quickly access commonly used tags and examples in a clean and readable format.",
+    features: [
+      "List of commonly used HTML tags",
+      "Beginner-friendly layout",
+      "Fast-loading static pages",
+      "Simple and distraction-free UI",
+    ],
+    stack: ["HTML", "CSS"],
+    links: {
+      live: "https://rishi14k.github.io/Cheatsheet/",
+      github: "https://github.com/Rishi14k/Cheatsheet",
+    },
+    year: "2024",
+  },
+  {
+    id: "05",
+    title: "Mobile Fix",
+    subtitle: "Mobile repair service website",
+    description:
+      "A responsive business website created for a mobile repair service to showcase services, contact details, and service information clearly.",
+    features: [
+      "Responsive layout for all devices",
+      "Service listing section",
+      "Contact and inquiry information",
+      "Clean and professional UI",
+    ],
+    stack: ["HTML", "CSS", "JavaScript"],
+    links: {
+      live: "https://rishi14k.github.io/MobileFix/",
+      github: "https://github.com/Rishi14k/MobileFix",
+    },
     year: "2024",
   },
 ];
+
+
 
 function ProjectRow({project, index}) {
   const rowRef = useRef(null);
@@ -116,6 +194,21 @@ function ProjectRow({project, index}) {
             >
               {project.description}
             </p>
+
+            <ul
+              className="mt-4 space-y-1 text-xs text-muted-foreground transition-all duration-500"
+              style={{
+                opacity: isHovered ? 1 : 0,
+                transform: isHovered ? "translateY(0)" : "translateY(6px)",
+              }}
+            >
+              {project.features?.slice(0, 3).map((feature, i) => (
+                <li key={i} className="flex items-start gap-2">
+                  <span className="text-accent">▹</span>
+                  {feature}
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Meta */}
@@ -133,6 +226,29 @@ function ProjectRow({project, index}) {
                 </span>
               ))}
             </div>
+          </div>
+
+          {/* Links */}
+          <div className="hidden md:flex md:col-span-2 flex-col items-end gap-3">
+            {project.links?.live && (
+              <a
+                href={project.links.live}
+                target="_blank"
+                className="text-xs text-muted-foreground hover:text-accent transition-colors"
+              >
+                Live ↗
+              </a>
+            )}
+            {project.links?.github && (
+              <a
+                href={project.links.github}
+                target="_blank"
+                className="text-xs text-muted-foreground hover:text-accent transition-colors"
+              >
+                GitHub ↗
+              </a>
+            )}
+
           </div>
 
           {/* Arrow */}
@@ -196,7 +312,7 @@ export function ProjectSection() {
                   }`}
                 >
                   <span className="w-8 h-px bg-accent" />
-                  Selected Work
+                  Projects
                 </span>
               </div>
               <div className="overflow-hidden">
@@ -208,7 +324,7 @@ export function ProjectSection() {
                   }`}
                   style={{transitionDelay: "100ms"}}
                 >
-                  Featured projects
+                  Real-world work
                 </h2>
               </div>
             </div>

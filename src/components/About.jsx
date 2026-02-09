@@ -3,20 +3,21 @@ import {useEffect, useRef, useState, useCallback} from "react";
 const principles = [
   {
     id: "01",
-    title: "Motion with purpose",
-    body: "Animation isn't decoration—it's communication. Every transition guides attention and creates meaning.",
+    title: "Problem-first development",
+    body: "I start with understanding the problem, not the tech. The stack serves the solution—not the other way around.",
   },
   {
     id: "02",
-    title: "Performance as craft",
-    body: "Silky 60fps isn't a feature, it's respect for the user. Jank is a broken promise.",
+    title: "Scalable by default",
+    body: "From folder structure to API design, I write code that can grow with users, features, and real-world constraints.",
   },
   {
     id: "03",
-    title: "Details compound",
-    body: "The magic lives in the margins. A hover state, a loading skeleton, a micro-copy tweak.",
+    title: "Clean code, real impact",
+    body: "Readable code, clear logic, and practical decisions matter more than clever tricks. Maintainability is a feature.",
   },
 ];
+
 
 export function About() {
   const sectionRef = useRef(null);
@@ -69,7 +70,7 @@ export function About() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative py-40 md:py-56 overflow-hidden"
+      className="relative mb-[-140px] py-40 md:py-56 overflow-hidden"
     >
       {/* Background texture */}
       <div className="absolute inset-0 opacity-[0.02]">
@@ -88,17 +89,17 @@ export function About() {
           <div className="relative">
             {/* Ghost text */}
             <h2 className="text-[clamp(2rem,6vw,5rem)] font-display font-bold leading-[1.1] tracking-[-0.02em] text-foreground/10">
-              I don't just write code.
-              <br />I orchestrate experiences.
+              I don't just build websites.
+              <br />I build real-world products.
             </h2>
             {/* Revealed text */}
             <h2
               className="absolute inset-0 text-[clamp(2rem,6vw,5rem)] font-display font-bold leading-[1.1] tracking-[-0.02em]"
               style={{clipPath}}
             >
-              I don't just write code.
+              I don't just build websites.
               <br />
-              <span className="text-accent">I orchestrate experiences.</span>
+              <span className="text-accent">I build real-world products.</span>
             </h2>
           </div>
         </div>
@@ -115,9 +116,10 @@ export function About() {
                     : "translate-y-8 opacity-0"
                 }`}
               >
-                Full-stack engineer with an obsession for the intersection of
-                code and design. I build with React, Node, and an unhealthy
-                attention to how things move.
+                MERN stack developer with hands-on experience building
+                full-stack web applications. I’ve worked on multiple real-world
+                projects and completed a 6-month internship at Glithchover,
+                where I learned how production systems are actually built.
               </p>
               <p
                 className={`transition-all duration-700 ease-out ${
@@ -127,9 +129,9 @@ export function About() {
                 }`}
                 style={{transitionDelay: "100ms"}}
               >
-                Currently focused on creating interfaces that feel
-                inevitable—where complexity hides behind simplicity, and users
-                never wonder what to do next.
+                My focus is on building scalable, maintainable, and
+                user-friendly applications—clean backend logic, responsive
+                frontends, and code that’s easy to understand, extend, and ship.
               </p>
             </div>
           </div>
